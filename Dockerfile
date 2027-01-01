@@ -18,7 +18,7 @@ COPY controllers/ controllers/
 # Build
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -a -o manager main.go
 
-FROM docker.io/library/alpine:3.24
+FROM docker.io/library/alpine:3.25
 WORKDIR /
 COPY --from=builder /workspace/manager .
 USER 65532:65532
